@@ -1,0 +1,24 @@
+[package]
+name = "sandbox-manager"
+version = "0.1.0"
+edition = "2021"
+description = "Quản lý Windows Sandbox profiles và máy ảo Hyper-V"
+build = "build.rs"
+
+[dependencies]
+eframe = "0.29"
+egui-phosphor = "=0.7.3"
+rusqlite = { version = "0.32", features = ["bundled"] }
+rfd = "0.15"
+chrono = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[build-dependencies]
+winres = "0.1"
+
+[profile.release]
+lto = true
+strip = true
+opt-level = "z"
+codegen-units = 1

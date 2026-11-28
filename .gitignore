@@ -1,0 +1,7 @@
+/target
+/.cursor
+client/node_modules
+client/.next
+client/out
+/.agents
+skills-lock.json
