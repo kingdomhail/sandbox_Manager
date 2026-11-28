@@ -1,4 +1,4 @@
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+#![windows_subsystem = "windows"]
 
 mod db;
 mod models;
@@ -24,7 +24,8 @@ fn run() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1180.0, 760.0])
             .with_min_inner_size([760.0, 560.0])
-            .with_title("Sandbox Manager"),
+            .with_title("Sandbox Manager")
+            .with_icon(window_icon()),
         ..Default::default()
     };
     eframe::run_native(
@@ -36,5 +37,13 @@ fn run() -> eframe::Result<()> {
             Ok(Box::new(ui::SandboxApp::new()))
         }),
     )
+}
+
+fn window_icon() -> egui::IconData {
+    egui::IconData {
+        rgba: include_bytes!("../assets/icon-256.rgba").to_vec(),
+        width: 256,
+        height: 256,
+    }
 }
 

@@ -2,7 +2,9 @@
 
 Windows desktop app for managing **Windows Sandbox** profiles and **Hyper-V** virtual machines. The interface is Rust (`eframe` / `egui`). Profiles, shared folders, and session history are stored in SQLite next to the executable. There is no Node.js, React, or WebView inside the desktop app.
 
-A separate Next.js site in [`client/`](client) is the public introduction page, meant to be deployed on Vercel.
+A separate Next.js site in [`client/`](client) is the public introduction page: [sandbox-manager-xi.vercel.app](https://sandbox-manager-xi.vercel.app/).
+
+Source and Windows builds: [github.com/kingdomhail/sandbox_Manager](https://github.com/kingdomhail/sandbox_Manager). Release executables are attached to [GitHub Releases](https://github.com/kingdomhail/sandbox_Manager/releases).
 
 ## What it does
 
@@ -89,11 +91,11 @@ cargo run --release
 
 ## GitHub Actions
 
-[`.github/workflows/build-windows.yml`](.github/workflows/build-windows.yml) builds the release executable on `windows-latest`.
+[`.github/workflows/build-windows.yml`](.github/workflows/build-windows.yml) builds the release executable on `windows-latest` for [kingdomhail/sandbox_Manager](https://github.com/kingdomhail/sandbox_Manager).
 
 - On every push to `main` or `master`, on pull requests, and when run manually, the workflow uploads `sandbox-manager.exe` as the artifact `sandbox-manager-windows`.
-- Download it from the Actions run: **Artifacts** → `sandbox-manager-windows`.
-- Pushing a tag such as `v0.1.0` also attaches that exe to a GitHub Release.
+- Download it from the Actions run: **Artifacts** → `sandbox-manager-windows`. Runs are listed at [Actions](https://github.com/kingdomhail/sandbox_Manager/actions).
+- Pushing a tag such as `v0.1.0` also attaches that exe to a [GitHub Release](https://github.com/kingdomhail/sandbox_Manager/releases).
 
 ```powershell
 git tag v0.1.0
@@ -102,7 +104,7 @@ git push origin v0.1.0
 
 ## Introduction site (Vercel)
 
-The public page lives in [`client/`](client) (Next.js, English). It does not ship inside the desktop executable.
+The public page is [https://sandbox-manager-xi.vercel.app/](https://sandbox-manager-xi.vercel.app/). Source for that page lives in [`client/`](client) (Next.js, English). It does not ship inside the desktop executable.
 
 From that folder:
 
